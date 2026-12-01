@@ -2,11 +2,11 @@
   <img src="assets/lnr-icon.svg" alt="Lnr Logo" width="80" height="80">
 </p>
 
-<h1 align="center">Lnr — Linear Integration for JetBrains IDEs</h1>
+<h1 align="center">Lnr — Linear for JetBrains IDEs</h1>
 
 <p align="center">
-  The most complete <a href="https://linear.app">Linear.app</a> integration for JetBrains IDEs.<br>
-  Manage issues, drag-and-drop on a Kanban board, create Git branches, generate descriptions with AI — without leaving your editor.
+  <a href="https://linear.app">Linear</a> issue tracking and project management inside your JetBrains IDE.<br>
+  Browse, create and edit issues, start work on a Git branch, follow cycles and your inbox, and draft descriptions with AI, without leaving the editor.
 </p>
 
 <p align="center">
@@ -15,144 +15,111 @@
   <a href="https://plugins.jetbrains.com/plugin/30909-lnr/reviews"><img src="https://img.shields.io/jetbrains/plugin/r/rating/30909-lnr?color=6C63FF" alt="Rating"></a>
 </p>
 
+<p align="center">
+  <a href="#-getting-started">Getting started</a> ·
+  <a href="#-features">Features</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/ArtemTykhonuk/LnrPlugin-Public/issues">Issues</a>
+</p>
+
 ---
 
-## 🎉 What's new in 1.3.0
+## 🎉 What's new in 1.4.0
 
-- **Task Management** — Linear issues now appear in the IDE's native *Open Task* (`Alt+Shift+N`) and *Switch Task* (`Alt+Shift+T`) popups, alongside Jira and YouTrack. Opening a task restores its editor tabs, bookmarks, breakpoints, run configurations and branch.
-- **Close Task writes back** — Pick a workflow state from the issue's own team and the transition is sent to Linear.
-- **Server-side search** — Typing filters in Linear rather than locally, and an identifier such as `BE-123` resolves that issue directly.
-- **Shared branch naming** — The new `{lnrBranch}` placeholder keeps task branches consistent with Lnr's own **Create Branch** action.
+- **One Issues view** — a List / Board switch replaces the separate Board tab. Start from *My issues*, *All issues*, the *Active cycle* or one of your Linear custom views, and filter by team, status, assignee, priority and label.
+- **Edit in place** — change status, priority, assignee, labels, project, cycle, estimate, due date and parent from pickers in the issue view. Each change is saved at once and the issue stays open. Descriptions and comments render Markdown.
+- **Start Work** — one action creates and checks out the issue's branch, assigns the issue to you and moves it to its first started status. In a project with a Linear task server it also makes the issue the active task in Tasks & Contexts. Each step can be turned off in the settings.
+- **Open Task** — the IDE's *Open Task* popup lists every open Linear issue, not only the ones assigned to you, and finds an issue by part of a title word or by its number.
+- **Issue menu** — right-click any issue for Start Work, Open in Linear, copy actions, Change Status, Set Priority, Assign To and Subscribe. Every action can be given a shortcut in the keymap.
+- **Current issue in the status bar** — shows the Linear issue of the branch you are on, next to your unread count.
+- **Inbox** — every kind of notification, snooze, and a balloon when new notifications arrive.
+- **Create Issue** — Linear issue templates, label groups, *Create more*, and *Create Linear Issue from Selection* in the editor.
+- **Fixes** — the issue view no longer jumps to the top on refresh, saving no longer closes the issue, and the due date can be cleared.
 
-> On IntelliJ IDEA, DataGrip and Rider **2026.2+**, install the free [Issue Trackers](https://plugins.jetbrains.com/plugin/11545-issue-trackers) plugin by JetBrains first — it is no longer bundled there. Earlier versions and WebStorm include it already.
-
-See [CHANGELOG.md](CHANGELOG.md#130---2026-09-22) for the full list.
+Some defaults changed in this release: the Issues tab opens on *My issues* with closed issues hidden, **Create Branch** became **Start Work**, and **Refresh** no longer has a default shortcut. See [CHANGELOG.md](CHANGELOG.md) for the full list.
 
 ---
 
 ## ✨ Features
 
-### Task Management (Tasks & Contexts)
-- **Native Task Popup** — Linear issues in *Open Task* and *Switch Task*, alongside Jira and YouTrack.
-- **Context Switching** — Opening a task restores its editor tabs, bookmarks, breakpoints, run configurations and branch.
-- **Close Task** — Choose a state from the issue's own team; the transition is written back to Linear.
-- **Server-Side Search** — Filtering happens in Linear, and identifiers resolve directly.
+### Issues: list and board
+- **One Issues view** — a list grouped by status, or a kanban board with a column per status. Your choice is remembered.
+- **View sources** — *My issues*, *All issues*, the *Active cycle*, or any of your Linear custom views (read-only in the IDE).
+- **Filter and search** — by team, status, assignee, priority and label, in one team or across all of them. Type an identifier such as `ENG-123` to go straight to that issue.
+- **Drag and drop** — drag an issue to another status in the list or on the board.
+- **Issue menu** — right-click for Start Work, Open in Linear, Copy Branch Name / Issue ID / Issue URL, Change Status, Set Priority, Assign To, Subscribe and Delete.
 
-### Inbox & Notifications
-- Dedicated **Inbox** tab mirroring Linear's notifications, with relative timestamps and per-type icons
-- Unread badge on the IDE status bar (`Lnr [N]`, capped at `[99+]`); clicking focuses the Inbox
-- "Mark all as read", "Archive all", and per-row context menu actions
-- Background polling every 60 seconds with optimistic UI updates
+### Issue view
+- **Edit in place** — status, priority, assignee, labels, project, cycle, estimate, due date and parent each change from a picker and save at once.
+- **Markdown** — descriptions and comments are rendered; the title and description edit in place.
+- **Comments** — threaded replies, emoji reactions with a searchable picker, thread resolution, and a draft kept per issue. Send with `Cmd+Enter` / `Ctrl+Enter`.
+- **Sub-issues, relations and pull requests** — browse and open them, and add or remove relations.
+- **Attachments** — open, delete, and upload by file picker or drag and drop (25 MB per file).
 
-### Comments, Reactions & Thread Resolution
-- Emoji reactions on comments with a full Unicode picker (search + recently used)
-- Reaction pills grouped per emoji, with a tooltip listing reactor names
-- Mark a specific reply as the thread's **Resolution**, with a green badge and a `⋮` menu to reopen
+### Create issues
+- **Create Issue** — team, status, priority, assignee, labels, project, cycle, estimate, due date, parent and relations, with *Create more* for several in a row.
+- **Templates** — your workspace's Linear issue templates, plus local templates you save yourself.
+- **From the editor** — *Create Linear Issue from Selection* adds the selected code with its file path and line range.
+- **AI descriptions** — generate a structured description from a title and a few words of context, using **JetBrains AI Assistant** or any **OpenAI-compatible** endpoint with your own key. Optional and off by default.
 
-### Attachments
-- View attachments on issues with MIME-typed icons, size, and uploader name
-- Open in browser with a click; right-click to delete
-- Upload files via toolbar button or drag-and-drop (25 MB per file)
+### Git workflow
+- **Start Work** — creates and checks out the issue's branch, assigns the issue to you and moves it to its first started status. Each step can be turned off.
+- **Active task** — in a project with a Linear task server, Start Work also makes the issue the active task in Tasks & Contexts.
+- **Branch names** — Linear's own branch name, or your format with `{username}`, `{identifier}` and `{title}`.
+- **Status bar** — shows the Linear issue of the branch you are on and your unread count.
+- **Commit messages** — prefixed with the current issue identifier.
 
-### Issue Management
-- Browse, search, and filter Linear issues directly from the IDE
-- Create issues with full field support — title, description, team, state, priority, assignee, project, cycle, and labels
-- Edit issues inline — modify all fields without opening Linear
-- View and post comments with `Cmd+Enter` / `Ctrl+Enter`
-- "All Teams" mode — manage issues across all your Linear teams in one place
+### Inbox and cycles
+- **Inbox** — your Linear notifications with an unread badge in the status bar, mark as read, snooze and archive, and an optional balloon when new ones arrive.
+- **Cycles** — a team's active, upcoming and past cycles (Linear's sprints) with dates, days left, progress and scope, and the issues in each.
+- **Open in the IDE** — a `jetbrains://` link opens an issue in the Lnr tool window; **Settings → Tools → Lnr** shows the link for your IDE.
 
-### Kanban Board
-- **Board view** — columns grouped by workflow state with color-coded headers
-- **List view** — collapsible grouped rows in Linear's style
-- **Drag-and-drop** to change issue status
-- Toggle between views — your preference is remembered across sessions
+### Tasks & Contexts
+- **Linear as a task server** — every open issue appears in the IDE's own *Open Task* (`Alt+Shift+N`) and *Switch Task* (`Alt+Shift+T`) popups. Search by title or issue number.
+- **Context switching** — opening a task restores its editor tabs, bookmarks, breakpoints, run configurations and branch.
+- **Close Task** — pick a workflow state from the issue's own team and it is written back to Linear.
 
-### AI-Powered Description Generation
-- Generate structured issue descriptions from a title and optional context
-- **Dual AI provider support:**
-  - **JetBrains AI Assistant** — zero configuration, uses your existing AI setup
-  - **OpenAI-compatible (BYOK)** — bring your own API key (GPT-4o, Claude, Ollama, etc.)
-- Available in both Create Issue and Edit Issue flows
-
-### Git Integration
-- Create and auto-checkout branches named after the selected issue
-- Copy formatted branch name to clipboard
-- Smart commit message prefixing with the current issue identifier
-
-### Cycles & Workflow
-- Cycle tracking with progress indicators
-- Team selector in the Cycles tab
-- Auto-refresh with configurable interval and exponential backoff
-- Status bar widget showing Linear connection status
-
-### Issue Templates
-- Save frequently used issue configurations as reusable local templates
-- Quick-apply from a dropdown in the Create Issue dialog
-
----
-
-## 🖥 Supported IDEs
-
-Lnr works with **all JetBrains IDEs**:
-
-IntelliJ IDEA · WebStorm · PyCharm · Rider · GoLand · PhpStorm · CLion · RubyMine · DataGrip · DataSpell · Aqua · RustRover · Fleet
-
-*Task Management integration additionally requires the free [Issue Trackers](https://plugins.jetbrains.com/plugin/11545-issue-trackers) plugin on IntelliJ IDEA, DataGrip and Rider 2026.2+, where JetBrains no longer bundles it.*
+> On IntelliJ IDEA, DataGrip and Rider **2026.2 and later**, install the free [Issue Trackers](https://plugins.jetbrains.com/plugin/11545-issue-trackers) plugin by JetBrains first; it is no longer bundled there. Earlier versions and WebStorm include it.
 
 ---
 
 ## 📸 Screenshots
 
-| Issue List | Kanban Board | Create Issue |
+| Issue list | Board | Create Issue |
 |:---:|:---:|:---:|
-| ![Issue List](assets/screenshots/screenshot-issue-list.png) | ![Kanban Board](assets/screenshots/screenshot-kanban-board.png) | ![Create Issue](assets/screenshots/screenshot-create-issue.png) |
+| ![Issue list](assets/screenshots/screenshot-issue-list.png) | ![Board](assets/screenshots/screenshot-kanban-board.png) | ![Create Issue](assets/screenshots/screenshot-create-issue.png) |
 
-| Issue Detail | Settings | AI Generate |
+| Issue view | Settings | AI description |
 |:---:|:---:|:---:|
-| ![Issue Detail](assets/screenshots/screenshot-issue-detail.png) | ![Settings](assets/screenshots/screenshot-settings.png) | ![AI Generate](assets/screenshots/screenshot-ai-generate.png) |
+| ![Issue view](assets/screenshots/screenshot-issue-detail.png) | ![Settings](assets/screenshots/screenshot-settings.png) | ![AI description](assets/screenshots/screenshot-ai-generate.png) |
 
-| Kanban List | Cycles |
+| List grouped by status | Cycles |
 |:---:|:---:|
-| ![Kanban List](assets/screenshots/screenshot-kanban-list.png) | ![Cycles](assets/screenshots/screenshot-cycles.png) |
+| ![List grouped by status](assets/screenshots/screenshot-kanban-list.png) | ![Cycles](assets/screenshots/screenshot-cycles.png) |
 
 ---
 
 ## 🚀 Getting Started
 
-### 1. Installation
+### 1. Install
 
-#### From JetBrains Marketplace (Recommended)
+1. Open your JetBrains IDE and go to **Settings → Plugins → Marketplace**.
+2. Search for **Lnr**, click **Install** and restart the IDE.
 
-1. Open your JetBrains IDE
-2. Go to **Settings** → **Plugins** → **Marketplace**
-3. Search for **"Lnr"**
-4. Click **Install** and restart your IDE
+You can also install from the [JetBrains Marketplace page](https://plugins.jetbrains.com/plugin/30909-lnr), or download the `.zip` there and use **Settings → Plugins → ⚙️ → Install Plugin from Disk...**. Lnr is a paid plugin with a 30-day free trial; pricing is on the same page.
 
-Or install directly from the [JetBrains Marketplace page](https://plugins.jetbrains.com/plugin/30909-lnr).
+### 2. Connect to Linear
 
-#### Manual Installation
+1. Create a personal API key under [Linear Settings → API](https://linear.app/settings/api).
+2. Open **Settings → Tools → Lnr**, paste the key and click **Test Connection**.
+3. Open the **Lnr** tool window from the tool window bar or **View → Tool Windows → Lnr**. The **Issues** tab opens on *My issues*; **Cycles** and **Inbox** are beside it.
 
-1. Download the latest `.zip` from the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/30909-lnr)
-2. Go to **Settings** → **Plugins** → ⚙️ → **Install Plugin from Disk...**
-3. Select the downloaded `.zip` file and restart your IDE
+### 3. Set up AI (optional)
 
----
+On the same settings page, choose an **AI provider**:
 
-### 2. Configuration
-
-1. **Get your Linear API Key**: Go to [Linear Settings → API](https://linear.app/settings/api) and create a personal API key.
-2. **Configure the IDE**: Open **Settings** → **Tools** → **Lnr**.
-3. **Connect**: Paste your API key and click **Test Connection** to verify.
-4. **Open Lnr**: Find the **Lnr** icon on the tool window bar (usually on the right) or go to **View → Tool Windows → Lnr**.
-
----
-
-### 3. AI Setup (Optional)
-
-To enable AI-powered description generation, choose your preferred provider in the Lnr settings:
-
-- **JetBrains AI Assistant** — Zero configuration, uses your existing AI setup (requires AI Assistant plugin).
-- **OpenAI-compatible (BYOK)** — Enter your own API key, endpoint, and select a model (GPT-4o, Claude, local models via Ollama, etc.).
+- **JetBrains AI Assistant** — no configuration; uses the AI Assistant plugin you already have.
+- **OpenAI-compatible** — enter your own API key, endpoint and model (OpenAI, or any service or local model that speaks the same API).
 
 ---
 
@@ -160,47 +127,46 @@ To enable AI-powered description generation, choose your preferred provider in t
 
 | Shortcut | Action |
 |----------|--------|
-| `C` | Create Issue |
-| `Ctrl+Shift+B` / `Cmd+Shift+B` | Create Branch |
-| `Ctrl+Shift+C` / `Cmd+Shift+C` | Copy Branch Name |
-| `O` | Open in Browser |
-| `R` | Refresh |
-| `Esc` | Close detail panel |
+| `Ctrl+Shift+L` / `Cmd+Shift+L` | Create Linear Issue |
+| `Enter` | Open the selected issue or notification |
+| `Esc` | Close the open issue |
+| `Cmd+Enter` / `Ctrl+Enter` | Send a comment |
+| `Delete`, `U` (Inbox) | Archive the notification, toggle read |
+| `Alt+Shift+N`, `Alt+Shift+T` | The IDE's Open Task and Switch Task |
+
+Every other action (Start Work, Copy Branch Name, Open in Linear, Refresh and the rest) can be given a shortcut under **Settings → Keymap**; search for `Lnr`.
 
 ---
+
+## 🖥 Supported IDEs
+
+IntelliJ IDEA · WebStorm · PyCharm · Rider · GoLand · PhpStorm · CLion · RubyMine · DataGrip · DataSpell · RustRover · Android Studio, and other IntelliJ-based IDEs. The [Marketplace page](https://plugins.jetbrains.com/plugin/30909-lnr/versions) lists the exact versions each release supports.
 
 ## 📋 Requirements
 
-- JetBrains IDE version **2024.1** or later
-- [Linear](https://linear.app) account with API key
-- Git (for branch creation features)
-- JetBrains AI Assistant plugin (optional, for AI generation)
+- A JetBrains IDE, version **2024.1** or later
+- A [Linear](https://linear.app) account and a personal API key
+- A Git repository in the project, for Start Work and the current-issue status bar
+- *Optional:* the JetBrains AI Assistant plugin, for AI descriptions without your own key
+- *Optional:* the free [Issue Trackers](https://plugins.jetbrains.com/plugin/11545-issue-trackers) plugin, for Tasks & Contexts on 2026.2 and later
 
 ---
 
-## 🐛 Found a Bug?
+## 🐛 Bugs and feature requests
 
-Please [open an issue](https://github.com/ArtemTykhonuk/LnrPlugin-Public/issues/new?template=bug_report.md) with steps to reproduce. Include your IDE version and Lnr version.
-
-## 💡 Feature Request?
-
-We'd love to hear your ideas! [Submit a feature request](https://github.com/ArtemTykhonuk/LnrPlugin-Public/issues/new?template=feature_request.md).
+- **Found a bug?** [Open a bug report](https://github.com/ArtemTykhonuk/LnrPlugin-Public/issues/new?template=bug_report.md) with steps to reproduce, your IDE version and your Lnr version.
+- **Have an idea?** [Submit a feature request](https://github.com/ArtemTykhonuk/LnrPlugin-Public/issues/new?template=feature_request.md).
+- **Security issue?** Please follow the [Security Policy](SECURITY.md) instead of opening a public issue.
 
 ---
 
-## 📖 Changelog
+## 🔒 Privacy & Security
 
-See [CHANGELOG.md](CHANGELOG.md) for a full list of changes in each version.
+- **Your keys stay on your machine.** The Linear API key and any AI key are stored with the IDE's [PasswordSafe](https://plugins.jetbrains.com/docs/intellij/persisting-sensitive-data.html).
+- **No servers of our own.** The plugin talks directly to Linear and, if you enable AI, to the provider you choose. It has no telemetry or analytics.
+- **AI is opt-in.** Nothing is sent to an AI provider until you select one and press Generate.
 
----
-
-## 🔒 Technical Details & Privacy
-
-- **Security** — Your Linear API key and AI API keys are stored securely using the IntelliJ Platform's [PasswordSafe](https://plugins.jetbrains.com/docs/intellij/persisting-sensitive-data.html).
-- **Privacy** — All API calls are direct to Linear and your AI provider. No middle-man servers are used. Data handling for AI features follows your chosen provider's (JetBrains or OpenAI) policy.
-- **Performance** — Built with Kotlin Coroutines and a low-overhead `java.net.http.HttpClient` implementation to ensure a smooth, non-blocking IDE experience.
-- **Modern Tech Stack** — Built on the latest Kotlin 2.1 with `kotlinx.serialization` for high-performance GraphQL parsing.
-- **Compliance** — See our [Privacy Policy](PRIVACY.md) for full details on how we handle your data and our [Security Policy](SECURITY.md) for reporting vulnerabilities.
+See the [Privacy Policy](PRIVACY.md) and the [Security Policy](SECURITY.md) for details.
 
 ---
 
@@ -209,3 +175,5 @@ See [CHANGELOG.md](CHANGELOG.md) for a full list of changes in each version.
 Lnr is a proprietary, closed-source plugin. See [LICENSE](LICENSE) for details.
 
 © 2026 Artem Bear. All rights reserved.
+
+Lnr is an independent plugin and is not affiliated with or endorsed by Linear.

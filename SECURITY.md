@@ -2,10 +2,12 @@
 
 ## Supported Versions
 
-| Version | Supported          |
-|---------|--------------------|
-| 1.0.x   | ✅ Yes             |
-| < 1.0   | ❌ No              |
+| Version              | Supported                     |
+|----------------------|-------------------------------|
+| Latest release       | ✅ Yes                        |
+| Earlier versions     | ❌ No, please update first    |
+
+Security fixes are shipped in a new release on the JetBrains Marketplace; the IDE offers the update automatically.
 
 ## Reporting a Vulnerability
 
@@ -50,7 +52,7 @@ The following are in scope:
 ## Security Best Practices for Users
 
 - Keep your Linear API key confidential
-- Use a dedicated API key for the plugin (not your personal one)
+- Create a dedicated Linear API key for the plugin, so it can be revoked on its own
 - Keep your IDE and Lnr plugin updated to the latest version
 - If using OpenAI-compatible AI, ensure your endpoint uses HTTPS
 

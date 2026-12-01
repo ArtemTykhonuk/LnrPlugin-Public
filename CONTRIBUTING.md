@@ -7,7 +7,7 @@ Thank you for your interest in improving Lnr! While the plugin source code is cl
 Found a bug? Please [open an issue](https://github.com/ArtemTykhonuk/LnrPlugin-Public/issues/new?template=bug_report.md) and include:
 
 1. **IDE and version** (e.g., IntelliJ IDEA 2025.3.4)
-2. **Lnr plugin version** (e.g., 1.0.0)
+2. **Lnr plugin version** (e.g., 1.4.0)
 3. **Operating system** (e.g., macOS 15, Windows 11)
 4. **Steps to reproduce** — clear, numbered steps
 5. **Expected behavior** vs. **actual behavior**

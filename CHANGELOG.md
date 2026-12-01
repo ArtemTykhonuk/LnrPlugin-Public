@@ -4,6 +4,68 @@ All notable changes to the Lnr plugin will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com), and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [1.4.0] - 2026-12-01
+
+### Added
+- **One Issues view with a List / Board switch.** See your issues as a list grouped by status or as a board with a column per status; the choice is remembered.
+  - **View sources:** *My issues* (the default), *All issues*, *Active cycle*, or any of your Linear custom views. Custom views are read-only in the IDE.
+  - **Filters:** team, status, assignee, priority and label, a search box, **Show closed** and **Clear filters**. The source and filters are remembered across restarts.
+  - **Paging in every source,** as you scroll or with **Load more**. "All teams" no longer stops at 50 issues per team.
+  - **Drag to change status** in the list and on the board. The board always shows the Done columns, so there is always somewhere to drop a card.
+  - **Keyboard:** arrow keys move without opening anything, Enter opens the issue, Left and Right fold a group or move between columns, and typing searches the list.
+- **Inline editing in the issue view.** Status, priority, assignee, agent, labels, project, cycle, estimate, due date and parent each change from a picker and save at once, and the issue stays open. A change Linear rejects is rolled back with an error balloon.
+  - **Title and description** edit in place, and closing with unsaved text asks first.
+  - **Markdown** is rendered in descriptions and comments.
+  - **Sub-issues and relations** open on click, and relations can be added and removed.
+  - **Pull requests** linked from GitHub or GitLab have their own section.
+  - **Labels** respect Linear's label groups, and the **date picker** has Today, month navigation and Clear.
+- **Issue menu and toolbar actions.** Right-click an issue in the list, on the board, in a cycle or in its header for Start Work, Open in Linear, Copy Branch Name / Issue ID / Issue URL, Change Status, Set Priority, Assign To, Assign to Me, Subscribe / Unsubscribe and Delete Issue. Each is an IDE action, so it can be given a shortcut under **Settings | Keymap**.
+- **Start Work.** Creates and checks out the issue's branch (or switches to it when it exists), assigns the issue to you and moves it to its team's first *started* status. Both extra steps, and the choice between Linear's branch name and your own format, are under **Settings | Tools | Lnr**.
+- **Start Work makes the issue the active task.** In a project with a Linear server under **Settings | Tools | Tasks | Servers**, Start Work also makes the issue the IDE's active task and records its branch on it, so the toolbar task combo, *Switch Task* and *Close Task*, including its merge back into the branch you started from, follow. For a new task your open editor tabs stay open. Starting work again on an issue you left for another one resumes its task, as *Switch Task* does: you are back on its branch with the tabs you had open for it, and the issue you left keeps its own tabs for later. When the issue's task already has a branch, Start Work uses that branch. If the checkout fails, nothing changes in Linear and the task you were on stays active. Untick *Make the issue the active task in Tasks & Contexts* under **Settings | Tools | Lnr | Start Work** to turn it off.
+- **Current issue in the status bar.** `Lnr: ENG-12` shows the issue of the branch you are on, followed by your unread count. Click it for that issue, the Inbox or Create Issue. It works without opening the tool window first.
+- **Inbox.** Every kind of Linear notification is shown, with **Snooze** (1 hour, tomorrow, next week), **Archive all…** with a confirmation, keyboard shortcuts (Enter opens, Delete archives, U toggles read) and one balloon when new notifications arrive. Clicking a notification opens its issue even when the issue is not in your list.
+- **Cycles tab rebuilt.** The active cycle comes first, upcoming and past cycles load when you open them, and each shows its dates, days left, progress and scope / started / completed counts.
+- **Create Issue.** Linear's issue templates sit next to your local ones, with label groups, the team's default status, a collapsible **More** section (cycle, estimate, due date, parent, relations) and **Create more**. Afterwards the new issue opens and a balloon offers **Open**, **Start Work** and **Copy Link**.
+- **Create Linear Issue from Selection** in the editor's context menu starts an issue from the selected code, with its file path and line range.
+- **Open an issue from a link.** `jetbrains://<ide>/lnr/open?issue=ENG-12` opens that issue in the tool window. **Settings | Tools | Lnr | Open in IDE link** shows the link for your IDE, ready to paste into Linear's custom coding tool setting.
+- **Comments.** Threads read like an activity feed, with replies under their comment and **Add reaction**, **Reply** and **More** appearing when you point at or tab into a comment; a whole thread can be resolved from its first comment's More menu. The text you were typing is kept per issue while the IDE is open, comments from Linear agents show their status and a link to the session, authors have avatars, and a comment that fails to send keeps its text.
+- **Failures and rate limits are reported.** When Linear refuses an action, a balloon says why instead of the action failing silently. When Linear asks the plugin to slow down, background updates pause and you get a single notice.
+
+### Changed
+- **The Issues tab opens on *My issues* with closed issues hidden.** Switch the view source for *All issues*, and turn on **Show closed** for finished work.
+- **The Board tab is merged into Issues.** The tabs are now **Issues | Cycles | Inbox**, and the open issue stays beside whichever tab you switch to.
+- **Create Branch is now Start Work.** It also assigns the issue to you and moves it to its first started status. Untick both checkboxes under **Settings | Tools | Lnr | Start Work** for the old behaviour. Existing key bindings carry over.
+- **Delete moves the issue to Linear's trash,** together with its sub-issues, where it can be restored for 30 days. Delete Issue now lives in the More Actions and context menus.
+- **Refresh no longer has a default shortcut,** because Ctrl/Cmd+Shift+R is the IDE's Replace in Files. The single-letter tool window shortcuts (`C`, `O`, `R`) and Ctrl/Cmd+Shift+B and Ctrl/Cmd+Shift+C are gone too. **Create Linear Issue** keeps Ctrl/Cmd+Shift+L, and every other action can be bound under **Settings | Keymap**.
+- **The tool window toolbar is an IDE action toolbar** instead of a row of buttons.
+- **Open Task lists every open Linear issue.** The Linear task server behind the IDE's *Open Task* (`Alt+Shift+N`) used to list only issues assigned to you. It now lists every issue that is not done or cancelled, whatever its status and whoever it is assigned to. Tick **Only issues assigned to me** under **Settings | Tools | Tasks | Servers | Linear** to narrow it again. A 1.3.0 setup that never changed that option now lists everyone's issues.
+- **Lighter on Linear's API.** Lists ask Linear for less, "All teams" is one query instead of one per team, and the issue list stops refreshing while the tool window is hidden, then catches up when it is shown again.
+
+### Fixed
+- **The issue view jumped back to the top** on every refresh, reaction or edit. It now updates in place.
+- **Saving a change closed the issue.**
+- **An open issue disappeared on refresh** when it was not in the loaded list, as with issues opened from the Inbox or from a relation.
+- **The due date could not be cleared.**
+- **"Archive all" in the Inbox archived only unread notifications.**
+- **Walking the list with the arrow keys opened every issue it passed.**
+- **Searching the Issues view for an identifier found nothing.** Typing an identifier such as `ENG-123` now finds that issue wherever it lives, even when it is closed.
+- **Active cycle with no team chosen showed an empty view** when several teams had an active cycle.
+- **Search text containing quotes or backslashes** could cause Linear errors.
+- **Long Markdown and comments made the issue view scroll sideways.**
+- **Lists in descriptions and comments showed no bullets or numbers,** and a long code line cut off the text around it in a narrow tool window. Code blocks now wrap.
+- **The title and description fields kept the old theme's colours** when the IDE theme was switched while no issue was open: after a switch to a light theme, Edit showed them dark. Everything the tool window hides and shows again now follows the theme, including the view shown before connecting to Linear and the issue suggestions when adding a relation.
+- **"..." in the Open Task popup could show almost nothing new** after the popup was reopened or text was typed, which looked like the end of the list. Each press now brings the next issues, up to the 100 most recently updated; type to find older ones.
+- **Search now matches part of a title word and a bare issue number** (`140` finds `ENG-140`), in the Open Task popup and in the Issues view's search box.
+
+### Removed
+- **The whole-issue edit mode** and its buttons for creating a project or a label. Properties are edited one at a time, and a label can still be created from the Create Issue dialog.
+- **The Board tab and the old filter bar,** replaced by the Issues tab described above.
+
+### Notes
+- **To turn off the new-notification balloon,** untick **Show a balloon when new notifications arrive** under **Settings | Tools | Lnr | Inbox**.
+- **Start Work needs a Git repository** in the project, and checks the branch out in every repository the project has.
+- **The Agent property** appears in the issue view only when your workspace has agents or the issue already has one.
+
 ## [1.3.0] - 2026-09-22
 
 ### Added

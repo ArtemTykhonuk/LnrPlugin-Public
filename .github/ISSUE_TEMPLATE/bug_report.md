@@ -13,7 +13,7 @@ A clear and concise description of the bug.
 ## Environment
 
 - **IDE**: (e.g., IntelliJ IDEA 2025.3.4 Ultimate)
-- **Lnr version**: (e.g., 1.0.0)
+- **Lnr version**: (e.g., 1.4.0, from Settings → Plugins → Installed)
 - **OS**: (e.g., macOS 15.3, Windows 11, Ubuntu 24.04)
 
 ## Steps to Reproduce
