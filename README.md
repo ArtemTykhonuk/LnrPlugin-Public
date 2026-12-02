@@ -85,17 +85,21 @@ Some defaults changed in this release: the Issues tab opens on *My issues* with 
 
 ## 📸 Screenshots
 
-| Issue list | Board | Create Issue |
+| Board | Board with an issue open | Issue list with an issue open |
 |:---:|:---:|:---:|
-| ![Issue list](assets/screenshots/screenshot-issue-list.png) | ![Board](assets/screenshots/screenshot-kanban-board.png) | ![Create Issue](assets/screenshots/screenshot-create-issue.png) |
+| ![Board](assets/screenshots/screenshot-board.png) | ![Board with an issue open](assets/screenshots/screenshot-board-details.png) | ![Issue list with an issue open](assets/screenshots/screenshot-issue-list.png) |
 
-| Issue view | Settings | AI description |
+| Cycles | Cycles with an issue open | Inbox |
 |:---:|:---:|:---:|
-| ![Issue view](assets/screenshots/screenshot-issue-detail.png) | ![Settings](assets/screenshots/screenshot-settings.png) | ![AI description](assets/screenshots/screenshot-ai-generate.png) |
+| ![Cycles](assets/screenshots/screenshot-cycles.png) | ![Cycles with an issue open](assets/screenshots/screenshot-cycles-details.png) | ![Inbox](assets/screenshots/screenshot-inbox.png) |
 
-| List grouped by status | Cycles |
-|:---:|:---:|
-| ![List grouped by status](assets/screenshots/screenshot-kanban-list.png) | ![Cycles](assets/screenshots/screenshot-cycles.png) |
+| Inbox with an issue open | Comments | Editing a description |
+|:---:|:---:|:---:|
+| ![Inbox with an issue open](assets/screenshots/screenshot-inbox-details.png) | ![Comments](assets/screenshots/screenshot-comments.png) | ![Editing a description](assets/screenshots/screenshot-edit-issue.png) |
+
+| Create Issue | Settings | Linear task server |
+|:---:|:---:|:---:|
+| ![Create Issue](assets/screenshots/screenshot-create-issue.png) | ![Settings](assets/screenshots/screenshot-settings.png) | ![Linear task server](assets/screenshots/screenshot-tasks-server.png) |
 
 ---
 
